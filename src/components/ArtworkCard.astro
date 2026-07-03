@@ -1,0 +1,25 @@
+---
+import { imageUrl } from '../utils/data';
+import { baseUrl } from '../utils/path';
+import type { Artwork } from '../utils/data';
+
+export interface Props {
+  artwork: Artwork;
+  locale: string;
+}
+
+const { artwork, locale } = Astro.props;
+---
+
+<a href={baseUrl(`/${locale}/${artwork.id}/`)} class="card" data-transition>
+  <img
+    src={imageUrl(artwork.image)}
+    alt={artwork.title}
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="card-overlay">
+    <span class="card-title">{artwork.title}</span>
+    <span class="card-year">{artwork.year}</span>
+  </div>
+</a>

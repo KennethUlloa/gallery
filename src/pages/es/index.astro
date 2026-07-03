@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import GalleryMasonry from '../../components/GalleryMasonry.astro';
+import Footer from '../../components/Footer.astro';
+import { getData } from '../../utils/data';
+
+const locale = 'es';
+const data = getData(locale);
+---
+
+<BaseLayout title={data.title} description={data.subtitle} locale={locale}>
+  <Header locale={locale} path={`/${locale}/`} />
+  <Hero title={data.title} subtitle={data.subtitle} />
+  <GalleryMasonry items={data.items} locale={locale} />
+  <Footer />
+</BaseLayout>

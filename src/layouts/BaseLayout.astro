@@ -1,0 +1,38 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+import { baseUrl } from '../utils/path';
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+  locale?: string;
+  image?: string;
+}
+
+const { title, description, locale = 'es', image } = Astro.props;
+const siteUrl = Astro.site?.href || '';
+const fullImage = image ? new URL(image, Astro.site).href : '';
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description || ''} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;350;400;450;500;600&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href={baseUrl('/favicon.svg')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description || ''} />
+    <meta property="og:type" content="website" />
+    {fullImage && <meta property="og:image" content={fullImage} />}
+    <ViewTransitions />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

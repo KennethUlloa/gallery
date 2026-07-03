@@ -1,0 +1,16 @@
+---
+import { baseUrl } from '../utils/path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Kenneth Ulloa — Galería">
+  <div class="lang-picker">
+    <div>
+      <h1>Kenneth Ulloa</h1>
+      <nav>
+        <a href={baseUrl('/es/')}>ES</a>
+        <a href={baseUrl('/en/')}>EN</a>
+      </nav>
+    </div>
+  </div>
+</BaseLayout>

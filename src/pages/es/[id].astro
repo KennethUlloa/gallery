@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import ArtworkDetail from '../../components/ArtworkDetail.astro';
+import Footer from '../../components/Footer.astro';
+import { getData, imageUrl } from '../../utils/data';
+
+export async function getStaticPaths() {
+  const data = getData('es');
+  return data.items.map((item) => ({
+    params: { id: String(item.id) },
+  }));
+}
+
+const { id } = Astro.params;
+const locale = 'es';
+const data = getData(locale);
+const artwork = data.items.find((item) => item.id === Number(id));
+---
+
+{artwork && (
+  <BaseLayout
+    title={`${artwork.title} — ${data.title}`}
+    description={artwork.description}
+    locale={locale}
+    image={imageUrl(artwork.image)}
+  >
+    <Header locale={locale} path={`/${locale}/${id}/`} />
+    <ArtworkDetail artwork={artwork} locale={locale} />
+    <Footer />
+  </BaseLayout>
+)}

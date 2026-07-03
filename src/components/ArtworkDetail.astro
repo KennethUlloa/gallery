@@ -1,0 +1,32 @@
+---
+import { imageUrl } from '../utils/data';
+import { baseUrl } from '../utils/path';
+import type { Artwork } from '../utils/data';
+
+export interface Props {
+  artwork: Artwork;
+  locale: string;
+}
+
+const { artwork, locale } = Astro.props;
+---
+
+<section class="detail">
+  <a href={baseUrl(`/${locale}/`)} class="back" data-transition>{locale === 'es' ? 'Volver' : 'Back'}</a>
+  <img
+    class="detail-image"
+    src={imageUrl(artwork.image)}
+    alt={artwork.title}
+    decoding="async"
+  />
+  <div class="detail-info">
+    <h1 class="detail-title">{artwork.title}</h1>
+    <p class="detail-year">{artwork.year}</p>
+    <p class="detail-description">{artwork.description}</p>
+    <div class="tags">
+      {artwork.tags.map((tag) => (
+        <span class="tag">{tag}</span>
+      ))}
+    </div>
+  </div>
+</section>

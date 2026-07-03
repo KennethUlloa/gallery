@@ -1,0 +1,14 @@
+---
+import { baseUrl } from '../utils/path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — Kenneth Ulloa">
+  <div class="not-found">
+    <div>
+      <h1>404</h1>
+      <p>Página no encontrada</p>
+      <a href={baseUrl('/es/')} class="back" style="display:inline-flex;">Volver</a>
+    </div>
+  </div>
+</BaseLayout>

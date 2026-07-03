@@ -1,0 +1,31 @@
+---
+import { getData } from '../utils/data';
+import { baseUrl } from '../utils/path';
+
+export interface Props {
+  locale: string;
+  path?: string;
+}
+
+const { locale, path } = Astro.props;
+const { title } = getData(locale);
+const other = locale === 'es' ? 'en' : 'es';
+const otherPath = baseUrl(path ? path.replace(`/${locale}/`, `/${other}/`) : `/${other}/`);
+---
+
+<header>
+  <a href={baseUrl(`/${locale}/`)} class="site-title">{title}</a>
+  <nav class="locale-nav">
+    {locale === 'es' ? (
+      <span aria-current="page" style="color:var(--text)">ES</span>
+    ) : (
+      <a href={otherPath}>ES</a>
+    )}
+    <span style="color:var(--text-muted)">/</span>
+    {locale === 'en' ? (
+      <span aria-current="page" style="color:var(--text)">EN</span>
+    ) : (
+      <a href={otherPath}>EN</a>
+    )}
+  </nav>
+</header>

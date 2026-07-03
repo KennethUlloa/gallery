@@ -1,0 +1,19 @@
+---
+import ArtworkCard from './ArtworkCard.astro';
+import type { Artwork } from '../utils/data';
+
+export interface Props {
+  items: Artwork[];
+  locale: string;
+}
+
+const { items, locale } = Astro.props;
+---
+
+<div class="masonry">
+  {items.map((item) => (
+    <div class="masonry-item">
+      <ArtworkCard artwork={item} locale={locale} />
+    </div>
+  ))}
+</div>
